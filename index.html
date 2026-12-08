@@ -12,6 +12,39 @@
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
+  <!-- Background Music -->
+<audio id="weddingMusic" loop preload="auto">
+    <source
+        src="https://raw.githubusercontent.com/quannguyenvpkl2004-blip/thi-pcuoianhtuan/main/assets/music/wedding-music.mp3"
+        type="audio/mpeg"
+    >
+    Trình duyệt không hỗ trợ phát nhạc.
+</audio>
+
+<script>
+    const music = document.getElementById("weddingMusic");
+
+    // Thử tự động phát nhạc khi khách mở thiệp
+    window.addEventListener("load", function () {
+        music.volume = 0.5;
+
+        music.play().catch(function () {
+            console.log("Trình duyệt yêu cầu khách tương tác trước khi phát nhạc.");
+        });
+    });
+
+    // Nếu trình duyệt chặn autoplay, phát nhạc sau lần chạm/click đầu tiên
+    function startMusic() {
+        if (music.paused) {
+            music.play().catch(error => {
+                console.log("Không thể phát nhạc:", error);
+            });
+        }
+    }
+
+    document.addEventListener("click", startMusic, { once: true });
+    document.addEventListener("touchstart", startMusic, { once: true });
+</script>
 <body>
 
   <!-- Canvas Hiệu Ứng Chữ Hỷ (囍) Rơi Lơ Lửng -->
