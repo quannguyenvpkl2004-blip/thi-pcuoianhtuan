@@ -1,0 +1,1766 @@
+/* ==========================================================================
+   THIỆP MỜI CƯỚI TRỰC TUYẾN: HOÀNG NGHIÊM TUẤN & CẨM NGỌC ÁNH (01.01.2027)
+   Bố cục, họa tiết, hiệu ứng rèm Song Hỷ, phong bì & chuyển động chuẩn video mẫu
+========================================================================== */
+
+:root {
+  --crimson: #8E1C24;
+  --crimson-deep: #6E1219;
+  --crimson-soft: #B2323B;
+  --cream-bg: #FCFBF9;
+  --cream-card: #FAF6F0;
+  --beige-tint: #F3ECE2;
+  --gold: #C69B53;
+  --gold-light: #E2C58A;
+  --text-dark: #2C2220;
+  --text-muted: #6C5D58;
+  --border-subtle: rgba(142, 28, 36, 0.22);
+
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Alex Brush', cursive;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: #F6F4F0;
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   CANVAS CHỮ HỶ (囍) RƠI LƠ LỬNG TOÀN MÀN HÌNH
+========================================================================== */
+#hy-falling-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 950;
+}
+
+/* ==========================================================================
+   NÚT ĐIỀU KHIỂN NỔI (NHẠC GÓC TRÊN TRÁI & LÊN ĐẦU TRANG GÓC DƯỚI PHẢI)
+========================================================================== */
+.floating-music-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--crimson);
+  color: #FFFDF9;
+  border: 1.5px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1050;
+  box-shadow: 0 6px 18px rgba(142, 28, 36, 0.32);
+  transition: transform 0.3s ease;
+}
+
+.floating-music-btn:hover {
+  transform: scale(1.06);
+}
+
+.floating-music-btn.playing {
+  animation: spinDisk 7s linear infinite;
+}
+
+.floating-music-btn .music-slash {
+  position: absolute;
+  width: 24px;
+  height: 1.8px;
+  background: #FFFDF9;
+  transform: rotate(-45deg);
+  transition: opacity 0.25s ease;
+}
+
+.floating-music-btn.playing .music-slash {
+  opacity: 0;
+}
+
+@keyframes spinDisk {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.floating-top-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--crimson);
+  color: #FFFDF9;
+  border: 1.5px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 990;
+  box-shadow: 0 6px 18px rgba(142, 28, 36, 0.28);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.floating-top-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   MÀN CHÀO RÈM ĐỎ SONG HỶ TRÒN TÁCH ĐÔI (00:03 - 00:07 VIDEO)
+========================================================================== */
+.curtain-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  pointer-events: none;
+}
+
+.curtain-half {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  background: var(--crimson);
+  overflow: hidden;
+  transition: transform 1.65s var(--ease-luxury);
+}
+
+.curtain-left {
+  transform: translateX(0);
+}
+
+.curtain-right {
+  transform: translateX(0);
+}
+
+.curtain-emblem {
+  position: absolute;
+  top: 50%;
+  width: 260px;
+  height: 260px;
+  transform: translateY(-50%);
+}
+
+.curtain-left .curtain-emblem {
+  right: -130px;
+}
+
+.curtain-right .curtain-emblem {
+  left: -130px;
+}
+
+.curtain-intro.open .curtain-left {
+  transform: translateX(-100%);
+}
+
+.curtain-intro.open .curtain-right {
+  transform: translateX(100%);
+}
+
+/* ==========================================================================
+   KHUNG CỘT THIỆP CHÍNH Ở GIỮA MÀN HÌNH (460PX EDITORIAL COLUMN)
+========================================================================== */
+.invitation-shell {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+.invitation-column {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--cream-bg);
+  box-shadow: 0 0 45px rgba(44, 34, 32, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hoa văn góc Á Đông */
+.corner-fretwork {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-color: var(--crimson);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.corner-fretwork::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--crimson);
+  border-style: solid;
+}
+
+.corner-fretwork.tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; }
+.corner-fretwork.tl::after { top: 5px; left: 5px; border-width: 1.5px 0 0 1.5px; }
+
+.corner-fretwork.tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; }
+.corner-fretwork.tr::after { top: 5px; right: 5px; border-width: 1.5px 1.5px 0 0; }
+
+.corner-fretwork.bl { bottom: 14px; left: 14px; border-width: 0 0 1.5px 1.5px; }
+.corner-fretwork.bl::after { bottom: 5px; left: 5px; border-width: 0 0 1.5px 1.5px; }
+
+.corner-fretwork.br { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; }
+.corner-fretwork.br::after { bottom: 5px; right: 5px; border-width: 0 1.5px 1.5px 0; }
+
+.corner-fretwork.sm {
+  width: 30px;
+  height: 30px;
+}
+
+.corner-fretwork.sm::after {
+  width: 9px;
+  height: 9px;
+}
+
+/* ==========================================================================
+   1. MỞ ĐẦU & PHONG BÌ TƯƠNG TÁC (00:00 - 00:13 VIDEO)
+========================================================================== */
+.sec-envelope {
+  position: relative;
+  padding: 28px 22px 34px;
+  text-align: center;
+  background: radial-gradient(circle at top, #FFFDFB 0%, #FAF5EE 100%);
+}
+
+.env-heading-group {
+  margin-bottom: 8px;
+}
+
+.env-label-top {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--crimson);
+  letter-spacing: 0.08em;
+}
+
+.env-label-script {
+  font-family: var(--font-script);
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: var(--crimson);
+  line-height: 1.05;
+}
+
+.top-hy-medallion {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 18px;
+}
+
+.envelope-stage {
+  margin: 10px auto 26px;
+}
+
+.envelope-box {
+  position: relative;
+  width: 320px;
+  height: 205px;
+  margin: 0 auto;
+  cursor: pointer;
+  perspective: 1100px;
+  user-select: none;
+  transition: margin-top 0.9s var(--ease-luxury);
+}
+
+.envelope-box.opened {
+  margin-top: 120px;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: #6D1118;
+  border-radius: 4px;
+  box-shadow: 0 14px 30px rgba(80, 12, 18, 0.24);
+  z-index: 1;
+}
+
+/* Tấm ảnh cưới bên trong phong bì trồi lên khi nhấp */
+.env-photo-card {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 14px;
+  height: 255px;
+  background: #FFFFFF;
+  padding: 8px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 1.05s var(--ease-luxury), opacity 0.65s ease;
+}
+
+.env-photo-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.env-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.envelope-box.opened .env-photo-card {
+  opacity: 1;
+  transform: translateY(-118px) scale(1);
+  z-index: 5;
+}
+
+.env-front-left,
+.env-front-right,
+.env-front-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-front-left {
+  background: linear-gradient(135deg, #981F28 0%, #7C151D 100%);
+  clip-path: polygon(0 0, 51% 52%, 0 100%);
+  border-radius: 4px 0 0 4px;
+}
+
+.env-front-right {
+  background: linear-gradient(225deg, #981F28 0%, #7C151D 100%);
+  clip-path: polygon(100% 0, 49% 52%, 100% 100%);
+  border-radius: 0 4px 4px 0;
+}
+
+.env-front-bottom {
+  background: linear-gradient(180deg, #A3242E 0%, #83171F 100%);
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  border-radius: 0 0 4px 4px;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 56%;
+  background: linear-gradient(180deg, #AA2731 0%, #841820 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.85s var(--ease-luxury), z-index 0.1s linear 0.35s;
+  z-index: 4;
+  border-radius: 4px 4px 0 0;
+}
+
+.envelope-box.opened .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.env-wax-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  transition: transform 0.55s ease, top 0.85s var(--ease-luxury);
+}
+
+.envelope-box.opened .env-wax-seal {
+  top: 76%;
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.wax-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #F2DC9B 0%, #C69B53 60%, #8E6A2A 100%);
+  border: 1.5px solid rgba(92, 62, 16, 0.55);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35), inset 0 1px 3px rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5C3A0E;
+  font-family: serif;
+  font-size: 1.45rem;
+  font-weight: bold;
+  animation: waxPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes waxPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+.env-hint-text {
+  margin-top: 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  transition: opacity 0.4s ease;
+}
+
+.env-hint-text.hidden-hint {
+  opacity: 0;
+}
+
+/* Tên cặp đôi & Ngày cưới kẹp giữa 2 chữ Song Hỷ */
+.hero-couple-banner {
+  margin-top: 12px;
+}
+
+.hero-script-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.script-name {
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  color: var(--crimson);
+}
+
+.mini-heart {
+  color: var(--crimson);
+  font-size: 0.9rem;
+}
+
+.hero-date-hy-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.side-hy {
+  font-family: serif;
+  font-size: 2.3rem;
+  color: rgba(142, 28, 36, 0.68);
+  line-height: 1;
+}
+
+.center-date-stack {
+  text-align: center;
+  color: var(--crimson);
+}
+
+.date-main-line {
+  font-family: var(--font-editorial);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 2px;
+}
+
+.date-year-line {
+  font-family: var(--font-editorial);
+  font-size: 1.4rem;
+  letter-spacing: 0.16em;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   2. THÔNG TIN GIA ĐÌNH & THƯ MỜI & 3 ẢNH BẬC THANG (00:15 - 00:20 VIDEO)
+========================================================================== */
+.sec-family-invite {
+  padding: 24px 20px 28px;
+  text-align: center;
+}
+
+.family-two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.fam-col {
+  text-align: center;
+}
+
+.fam-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 6px;
+}
+
+.fam-parent {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+.fam-addr {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.mini-couple-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 12px;
+  font-family: var(--font-script);
+  font-size: 1.35rem;
+  color: var(--crimson);
+}
+
+.stamp-hy {
+  font-family: serif;
+  font-size: 0.95rem;
+  background: var(--crimson);
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invite-salutation-block {
+  margin-bottom: 20px;
+}
+
+.invite-script-heading {
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  color: var(--crimson);
+}
+
+.invite-main-line {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.invite-guest-name {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-top: 2px;
+}
+
+/* Bộ 3 Ảnh Cưới Xếp Bậc Thang */
+.triptych-photos {
+  display: grid;
+  grid-template-columns: 1fr 1.22fr 1fr;
+  gap: 8px;
+  align-items: center;
+  margin: 18px 0 22px;
+}
+
+.tri-card {
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.tri-card.side {
+  aspect-ratio: 3 / 4.4;
+}
+
+.tri-card.center {
+  aspect-ratio: 3 / 4.8;
+  border: 1.5px solid var(--gold);
+}
+
+.tri-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.party-intro-bold {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--crimson);
+  line-height: 1.5;
+}
+
+.party-intro-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   3. TAB NHÀ TRAI / NHÀ GÁI & THẺ CHI TIẾT TIỆC CƯỚI (00:20 - 00:32 VIDEO)
+========================================================================== */
+.sec-party-tabs {
+  padding: 6px 20px 30px;
+}
+
+.party-tab-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  padding: 9px 22px;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border: 1.5px solid var(--crimson);
+  background: #FFFFFF;
+  color: var(--crimson);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  background: var(--crimson);
+  color: #FFFFFF;
+}
+
+.party-detail-card {
+  display: none;
+  background: #FFFDFB;
+  border: 1px solid var(--border-subtle);
+  padding: 10px;
+  box-shadow: 0 12px 30px rgba(142, 28, 36, 0.08);
+  animation: fadeSlideUp 0.45s var(--ease-luxury) both;
+}
+
+.party-detail-card.active {
+  display: block;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-inner-ornament {
+  position: relative;
+  border: 1px solid rgba(142, 28, 36, 0.25);
+  padding: 28px 18px;
+  text-align: center;
+}
+
+.party-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--crimson);
+  letter-spacing: 0.05em;
+}
+
+.party-card-time {
+  font-size: 0.84rem;
+  color: var(--text-dark);
+  margin: 4px 0 12px;
+}
+
+.party-date-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 8px 0;
+}
+
+.pd-side {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-dark);
+}
+
+.pd-day {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--crimson);
+  line-height: 1;
+}
+
+.party-lunar {
+  font-size: 0.74rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.party-divider-line {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 16px auto;
+}
+
+.party-loc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.party-loc-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 4px 0;
+}
+
+.party-loc-addr {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.btn-dark-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 3px;
+  transition: background 0.25s ease;
+}
+
+.btn-dark-map:hover {
+  background: var(--crimson-deep);
+}
+
+/* ==========================================================================
+   4. OUR WEDDING - THIỆP ĐỎ SANG TRỌNG LỄ THÀNH HÔN (00:25 - 00:35 VIDEO)
+========================================================================== */
+.sec-our-wedding {
+  padding: 20px 20px 32px;
+  text-align: center;
+}
+
+.section-serif-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--crimson);
+  margin-bottom: 16px;
+}
+
+.crimson-ceremony-card {
+  background: radial-gradient(circle at top, #9B1F28 0%, #6D1118 100%);
+  padding: 12px;
+  color: #FAF4EA;
+  box-shadow: 0 16px 36px rgba(109, 17, 24, 0.28);
+}
+
+.crimson-card-border {
+  border: 1px solid rgba(226, 197, 138, 0.55);
+  padding: 28px 18px;
+}
+
+.gold-hy-crest {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-light);
+  color: var(--gold-light);
+  font-family: serif;
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crimson-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+}
+
+.crimson-script-name {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 400;
+  color: #FFFDF9;
+  line-height: 1.15;
+}
+
+.crimson-heart {
+  display: block;
+  color: var(--gold-light);
+  font-size: 0.9rem;
+  margin: 2px 0;
+}
+
+.crimson-ceremony-heading {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  margin-top: 16px;
+}
+
+.crimson-time {
+  font-size: 0.82rem;
+  margin: 4px 0 10px;
+}
+
+.crimson-date-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0;
+}
+
+.cd-side {
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-top: 1px solid rgba(226, 197, 138, 0.45);
+  border-bottom: 1px solid rgba(226, 197, 138, 0.45);
+}
+
+.cd-day {
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.crimson-lunar {
+  font-size: 0.74rem;
+  font-style: italic;
+  color: rgba(250, 244, 234, 0.85);
+}
+
+.crimson-line {
+  width: 64px;
+  height: 1px;
+  background: rgba(226, 197, 138, 0.5);
+  margin: 16px auto;
+}
+
+.crimson-loc-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+}
+
+.crimson-loc-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  margin: 4px 0;
+}
+
+.crimson-loc-addr {
+  font-size: 0.78rem;
+  color: rgba(250, 244, 234, 0.88);
+}
+
+/* ==========================================================================
+   5. TOGETHER FOREVER - LỊCH & COUNTDOWN (00:36 - 00:39 VIDEO)
+========================================================================== */
+.sec-calendar-countdown {
+  padding: 20px 24px 32px;
+  text-align: center;
+}
+
+.section-script-heading {
+  font-family: var(--font-script);
+  font-size: 2.3rem;
+  font-weight: 400;
+  color: var(--crimson);
+  margin-bottom: 14px;
+}
+
+.calendar-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.calendar-banner-red {
+  background: var(--crimson);
+  color: #FFFFFF;
+  padding: 10px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 10px 12px;
+  gap: 4px;
+  align-items: center;
+}
+
+.calendar-weekdays {
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.calendar-days span {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  color: var(--text-dark);
+  position: relative;
+}
+
+.cal-heart-day {
+  color: #FFFFFF !important;
+  font-weight: 700;
+}
+
+.cal-heart-day .heart-bg-svg {
+  position: absolute;
+  width: 30px;
+  height: 28px;
+  z-index: 1;
+  animation: waxPulse 1.8s ease-in-out infinite;
+}
+
+.cal-heart-day strong {
+  position: relative;
+  z-index: 2;
+  font-size: 0.78rem;
+}
+
+.countdown-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.cd-box {
+  background: var(--crimson);
+  color: #FFFFFF;
+  border-radius: 6px;
+  padding: 12px 6px;
+  box-shadow: 0 8px 18px rgba(142, 28, 36, 0.22);
+}
+
+.cd-val {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.cd-lbl {
+  display: block;
+  font-size: 0.7rem;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   6. SWEET WEDDING — MARRY ME? / YES! I DO (00:40 - 00:42 VIDEO)
+========================================================================== */
+.sec-sweet-wedding {
+  padding: 24px 20px 32px;
+  position: relative;
+}
+
+.sweet-top-header {
+  text-align: center;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.sweet-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  letter-spacing: 0.14em;
+  color: var(--crimson);
+}
+
+.sweet-split-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sweet-split-grid::after {
+  content: '';
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  right: 12%;
+  width: 36%;
+  background: var(--crimson);
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.sweet-row-top,
+.sweet-row-bottom {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.sweet-row-bottom {
+  grid-template-columns: 1.25fr 1fr;
+}
+
+.sweet-phrase-left,
+.sweet-phrase-right {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+.sweet-phrase-left {
+  text-align: right;
+  color: var(--text-dark);
+}
+
+.sweet-phrase-left span,
+.sweet-phrase-right span {
+  display: block;
+}
+
+.sweet-phrase-right {
+  text-align: left;
+  color: #FFFDF9;
+  padding-left: 6px;
+}
+
+.sweet-photo-top,
+.sweet-photo-bottom {
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.sweet-photo-top img,
+.sweet-photo-bottom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   7. ABOUT US — CHÚ RỂ & CÔ DÂU SO LE (00:42 - 00:44 VIDEO)
+========================================================================== */
+.sec-about-us {
+  padding: 20px 20px 30px;
+  text-align: center;
+}
+
+.about-pair-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.about-pair-row.reverse .about-photo-frame {
+  order: 2;
+}
+
+.about-pair-row.reverse .about-quote-card {
+  order: 1;
+}
+
+.about-photo-frame {
+  aspect-ratio: 3 / 3.8;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.about-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-quote-card {
+  background: #FFFDFB;
+  border: 1px solid var(--border-subtle);
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.about-role {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.about-script-name {
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--crimson);
+  margin: 4px 0 8px;
+}
+
+.about-quote-text {
+  font-family: var(--font-editorial);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-dark);
+}
+
+/* ==========================================================================
+   8. ALBUM SLIDER + THUMBNAILS + COLLAGE (00:45 - 00:58 VIDEO)
+========================================================================== */
+.sec-album {
+  padding: 20px 20px 30px;
+  text-align: center;
+}
+
+.album-poem {
+  font-family: var(--font-script);
+  font-size: 1.45rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.album-display-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  letter-spacing: 0.16em;
+  color: var(--crimson);
+  margin: 4px 0 16px;
+}
+
+.album-slider-frame {
+  position: relative;
+  border: 1.5px solid var(--crimson);
+  padding: 6px;
+  background: #FFFFFF;
+}
+
+.album-main-viewport {
+  aspect-ratio: 3 / 4.3;
+  overflow: hidden;
+}
+
+.album-main-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease;
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-subtle);
+  color: var(--crimson);
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.slider-arrow.prev { left: 12px; }
+.slider-arrow.next { right: 12px; }
+
+.album-thumbs-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.thumb-item {
+  border: 2px solid transparent;
+  padding: 0;
+  background: none;
+  aspect-ratio: 1 / 1.15;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: all 0.25s ease;
+}
+
+.thumb-item.active {
+  border-color: var(--crimson);
+  opacity: 1;
+}
+
+.thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.album-collage-grid {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.collage-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.collage-card,
+.collage-wide {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.collage-card {
+  aspect-ratio: 3 / 3.8;
+}
+
+.collage-wide {
+  aspect-ratio: 16 / 10;
+}
+
+.collage-card img,
+.collage-wide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.collage-card:hover img,
+.collage-wide:hover img {
+  transform: scale(1.04);
+}
+
+.collage-script-tag {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-script);
+  font-size: 1.35rem;
+  color: var(--crimson);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0 10px;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   9. RSVP — 3 ẢNH DỌC + CHỮ DỌC + FORM & LỜI CHÚC (00:58 - 01:02 VIDEO)
+========================================================================== */
+.sec-rsvp {
+  padding: 20px 20px 30px;
+  text-align: center;
+}
+
+.rsvp-top-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  letter-spacing: 0.28em;
+  color: var(--text-dark);
+  margin-bottom: 14px;
+}
+
+.rsvp-visual-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 26px;
+  background: linear-gradient(90deg, #F5EFE6 0%, #8E1C24 50%, #F5EFE6 100%);
+}
+
+.vertical-script-left,
+.vertical-script-right {
+  position: absolute;
+  font-family: var(--font-script);
+  font-size: 1.35rem;
+  color: var(--crimson);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.04em;
+}
+
+.vertical-script-left { left: 6px; transform: rotate(180deg); }
+.vertical-script-right { right: 6px; }
+
+.rsvp-stacked-photos {
+  width: 78%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rsvp-photo-slice {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+}
+
+.rsvp-photo-slice img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rsvp-form-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  padding: 24px 18px;
+  margin-top: -8px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+}
+
+.rsvp-form-heading {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 16px;
+}
+
+.rsvp-field {
+  margin-bottom: 12px;
+}
+
+.rsvp-field input,
+.rsvp-field textarea,
+.rsvp-select-row select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #D8CFC6;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  background: #FCFBF9;
+  color: var(--text-dark);
+}
+
+.rsvp-radio-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+}
+
+.rsvp-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.rsvp-select-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-rsvp-submit {
+  width: 100%;
+  padding: 11px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.btn-rsvp-submit:hover {
+  background: var(--crimson-deep);
+}
+
+.rsvp-status {
+  margin-top: 12px;
+  padding: 10px;
+  background: #FAF3EB;
+  border-left: 3px solid var(--crimson);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.wishes-feed {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wish-quote-card {
+  padding: 12px 14px;
+  background: #FAF7F2;
+  border: 1px dashed var(--border-subtle);
+  text-align: center;
+}
+
+.wish-text {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.wish-author {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--crimson);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   10. GỬI QUÀ MỪNG — THẺ CHÚ RỂ & CÔ DÂU KÈM QR (01:03 - 01:04 VIDEO)
+========================================================================== */
+.sec-gift {
+  padding: 18px 20px 30px;
+}
+
+.gift-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gift-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.gift-envelopes-icon {
+  background: var(--crimson);
+  color: var(--gold-light);
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: serif;
+}
+
+.gift-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gift-person-card {
+  display: grid;
+  grid-template-columns: 68px 1fr 84px;
+  gap: 12px;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.gift-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--crimson);
+}
+
+.gift-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gift-info {
+  text-align: center;
+}
+
+.gift-role {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.gift-name {
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--crimson);
+  line-height: 1.15;
+}
+
+.gift-bank {
+  font-size: 0.72rem;
+  color: var(--text-dark);
+  margin-top: 2px;
+}
+
+.gift-qr-box {
+  text-align: center;
+}
+
+.gift-qr-box img {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-save-qr {
+  background: var(--crimson);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 3px;
+  padding: 3px 7px;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   11. LỜI NGỎ & THANK YOU FOOTER (01:05 - 01:10 VIDEO)
+========================================================================== */
+.sec-closing {
+  padding-top: 10px;
+}
+
+.closing-crimson-block {
+  background: radial-gradient(circle at top, #9A1E27 0%, #6C1017 100%);
+  color: #FFFDF9;
+  padding: 32px 22px 28px;
+  text-align: center;
+}
+
+.closing-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+}
+
+.closing-paragraph {
+  font-family: var(--font-editorial);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 253, 249, 0.94);
+  margin-bottom: 22px;
+}
+
+.closing-duet-photos {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.closing-photo-card {
+  aspect-ratio: 3 / 4.2;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+}
+
+.closing-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.closing-center-hy {
+  font-family: serif;
+  font-size: 2.4rem;
+  color: var(--gold-light);
+}
+
+.closing-thankyou-photo {
+  position: relative;
+  aspect-ratio: 3 / 3.8;
+  overflow: hidden;
+}
+
+.closing-thankyou-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thankyou-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 45%, rgba(42, 6, 9, 0.72) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 26px 16px;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.thankyou-script {
+  font-family: var(--font-script);
+  font-size: 3rem;
+  line-height: 1.05;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.thankyou-names {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  margin-top: 6px;
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   HIỆU ỨNG CUỘN & LIGHTBOX & TOAST
+========================================================================== */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s var(--ease-luxury), transform 0.75s var(--ease-luxury);
+}
+
+.reveal-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(20, 4, 6, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-modal img {
+  max-height: 86vh;
+  max-width: 92vw;
+  border: 2px solid var(--gold-light);
+}
+
+.lb-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.map-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--crimson);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  z-index: 1250;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
