@@ -1,2 +1,0 @@
-Đặt file nhạc nền MP3 của bạn tại đây và đặt tên là: wedding-music.mp3
-(Hoặc chỉnh sửa đường dẫn trong thẻ <audio id='bg-music'> ở file index.html)
