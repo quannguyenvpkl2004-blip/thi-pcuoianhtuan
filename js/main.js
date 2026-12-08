@@ -410,3 +410,152 @@ document.addEventListener('DOMContentLoaded', () => {
     animatePetals();
   }
 });
+/* ========================================================================
+     TỰ ĐỘNG PHÁT NHẠC NỀN LỄ ĐƯỜNG (KÈM CƠ CHẾ MỞ KHÓA KHI CHẠM/CUỘN)
+  ======================================================================== */
+  const bgMusic = document.getElementById('bg-music');
+  const musicToggleBtn = document.getElementById('music-toggle');
+  let userMutedMusic = false;
+
+  function syncMusicButton() {
+    if (!bgMusic || !musicToggleBtn) return;
+    if (!bgMusic.paused) {
+      musicToggleBtn.classList.add('playing');
+    } else {
+      musicToggleBtn.classList.remove('playing');
+    }
+  }
+
+  function tryAutoplayMusic() {
+    if (!bgMusic || userMutedMusic) return;
+    bgMusic.volume = 0.65;
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          syncMusicButton();
+          removeUnlockListeners();
+        })
+        .catch(() => {
+          syncMusicButton();
+        });
+    }
+  }
+
+  function handleFirstInteraction() {
+    if (!userMutedMusic && bgMusic && bgMusic.paused) {
+      tryAutoplayMusic();
+    }
+  }
+
+  function removeUnlockListeners() {
+    ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach((evt) => {
+      window.removeEventListener(evt, handleFirstInteraction, { passive: true });
+    });
+  }
+
+  ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach((evt) => {
+    window.addEventListener(evt, handleFirstInteraction, { passive: true });
+  });
+
+  if (bgMusic) {
+    bgMusic.addEventListener('play', syncMusicButton);
+    bgMusic.addEventListener('pause', syncMusicButton);
+  }
+
+  // Thử phát ngay khi tải trang
+  tryAutoplayMusic();
+
+  musicToggleBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!bgMusic) return;
+    if (bgMusic.paused) {
+      userMutedMusic = false;
+      tryAutoplayMusic();
+    } else {
+      userMutedMusic = true;
+      bgMusic.pause();
+      syncMusicButton();
+    }
+  });
+
+  /* ========================================================================
+     HIỆU ỨNG CHỮ HỶ (囍) TIẾNG TRUNG RƠI LƠ LỬNG TRÊN CANVAS
+  ======================================================================== */
+  const petalCanvas = document.getElementById('petal-canvas');
+  if (petalCanvas) {
+    const ctx = petalCanvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      petalCanvas.width = Math.floor(width * dpr);
+      petalCanvas.height = Math.floor(height * dpr);
+      petalCanvas.style.width = `${width}px`;
+      petalCanvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const isMobile = width < 640;
+    const glyphCount = isMobile ? 16 : 28;
+    const palette = [
+      'rgba(184, 38, 52, 0.24)',   // Đỏ son / rượu vang dịu
+      'rgba(198, 152, 72, 0.30)',  // Vàng đồng sang trọng
+      'rgba(155, 28, 42, 0.19)'    // Đỏ trầm cổ điển
+    ];
+
+    const glyphs = Array.from({ length: glyphCount }, (_, i) => ({
+      x: Math.random() * width,
+      y: Math.random() * height - height,
+      size: isMobile ? 14 + Math.random() * 12 : 18 + Math.random() * 18,
+      speedY: 0.55 + Math.random() * 0.95,
+      swayAmp: 12 + Math.random() * 24,
+      swaySpeed: 0.008 + Math.random() * 0.012,
+      phase: Math.random() * Math.PI * 2,
+      rotation: (Math.random() - 0.5) * 0.5,
+      rotSpeed: (Math.random() - 0.5) * 0.008,
+      color: palette[i % palette.length],
+      blurLayer: Math.random() > 0.65
+    }));
+
+    function drawGlyphs() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (const g of glyphs) {
+        g.phase += g.swaySpeed;
+        g.y += g.speedY;
+        g.rotation += g.rotSpeed;
+        const swayX = Math.sin(g.phase) * g.swayAmp;
+
+        if (g.y - g.size * 2 > height) {
+          g.y = -g.size * 2;
+          g.x = Math.random() * width;
+        }
+
+        ctx.save();
+        ctx.translate(g.x + swayX, g.y);
+        ctx.rotate(g.rotation);
+        ctx.font = `600 ${g.size}px "Playfair Display", "Cormorant Garamond", serif`;
+        ctx.fillStyle = g.color;
+        if (!g.blurLayer) {
+          ctx.shadowColor = 'rgba(198, 152, 72, 0.14)';
+          ctx.shadowBlur = 6;
+        }
+        ctx.fillText('囍', 0, 0);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(drawGlyphs);
+    }
+
+    drawGlyphs();
+  }
