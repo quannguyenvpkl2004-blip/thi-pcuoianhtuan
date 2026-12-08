@@ -1,7 +1,172 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
+  <style>
+  /* Màn hình phủ thiệp mời ban đầu */
+  #invitation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: linear-gradient(135deg, #fdfbfb 0%, #f3e7e9 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+  }
+<body>
+    <!-- Giao diện Thiệp Mời Ban Đầu -->
+<div id="invitation-overlay" onclick="openInvitation()">
+  <div class="invitation-card">
+    <div class="invitation-subtitle">Trân trọng kính mời</div>
+    <h1 class="invitation-title">Thiệp Mời Online</h1>
+    <p class="invitation-desc">Chạm vào tấm thiệp để mở lời mời và lắng nghe giai điệu hạnh phúc</p>
+    <button type="button" class="open-btn">Mở Thiệp</button>
+  </div>
+</div>
+
+<!-- Trình phát nhạc nền -->
+<audio id="bg-music" loop preload="auto">
+  <source src="asset/music/LỄ ĐƯỜNG của Hải Long & Salim KAI ĐINH Official MV - Kai Dinh Official.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Nút điều khiển bật/tắt nhạc góc màn hình -->
+<button id="music-toggle" onclick="toggleMusic()" title="Bật/Tắt nhạc">🎵</button>
+
+<script>
+  // Khóa cuộn trang khi thiệp chưa mở
+  document.body.style.overflow = 'hidden';
+
+  const overlay = document.getElementById('invitation-overlay');
+  const bgMusic = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-toggle');
+
+  function openInvitation() {
+    // 1. Kích hoạt hiệu ứng mở thiệp
+    overlay.classList.add('opened');
+
+    // 2. Mở khóa cuộn cho toàn bộ trang web
+    document.body.style.overflow = 'auto';
+
+    // 3. Tự động phát nhạc nền
+    bgMusic.play().then(() => {
+      musicBtn.style.display = 'flex';
+      musicBtn.classList.add('playing');
+    }).catch((err) => {
+      console.log("Trình duyệt chặn phát nhạc:", err);
+      musicBtn.style.display = 'flex';
+    });
+  }
+
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicBtn.classList.add('playing');
+    } else {
+      bgMusic.pause();
+      musicBtn.classList.remove('playing');
+    }
+  }
+</script>
+  /* Hiệu ứng khi mở thiệp (phóng nhẹ + mờ dần) */
+  #invitation-overlay.opened {
+    opacity: 0;
+    transform: scale(1.12);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Khung tấm thiệp */
+  .invitation-card {
+    background: #ffffff;
+    max-width: 420px;
+    width: 100%;
+    padding: 45px 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    border: 1px solid #ead7d7;
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .invitation-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 60px rgba(183, 110, 121, 0.22);
+  }
+
+  .invitation-subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9e7b7b;
+    margin-bottom: 12px;
+  }
+
+  .invitation-title {
+    font-family: 'Georgia', serif;
+    font-size: 32px;
+    color: #5c3a3a;
+    margin: 0 0 16px;
+  }
+
+  .invitation-desc {
+    font-size: 15px;
+    color: #777;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+
+  /* Nút mở thiệp có hiệu ứng nhịp đập nhẹ */
+  .open-btn {
+    display: inline-block;
+    padding: 13px 34px;
+    background: #b76e79;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(183, 110, 121, 0.35);
+    animation: pulseBtn 2s infinite;
+  }
+
+  @keyframes pulseBtn {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  /* Nút bật/tắt nhạc góc dưới màn hình sau khi vào web */
+  #music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9998;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #b76e79;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  #music-toggle.playing {
+    animation: spinDisc 5s linear infinite;
+  }
+
+  @keyframes spinDisc {
+    100% { transform: rotate(360deg); }
+  }
+</style><meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Thiệp Cưới | Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh - 01.01.2027</title>
   <meta name="description" content="Trân trọng kính mời Quý khách tới dự buổi tiệc chung vui cùng gia đình chúng tôi nhân dịp Lễ Thành Hôn của Hoàng Nghiêm Tuấn và Cẩm Ngọc Ánh - 01/01/2027." />
