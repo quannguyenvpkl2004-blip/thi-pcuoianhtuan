@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Thiệp Mời Cưới | Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh - 01.01.2027</title>
+  <meta name="description" content="Trân trọng kính mời Quý khách tới dự lễ thành hôn của Hoàng Nghiêm Tuấn và Cẩm Ngọc Ánh vào ngày 01/01/2027." />
+
+  <!-- Google Fonts: Thư pháp Việt & Serif cổ điển sang trọng -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet chính -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="locked-scroll">
+
+  <!-- =========================================================
+       HIỆU ỨNG CÁNH HOA RƠI TOÀN MÀN HÌNH (CANVAS NHẸ, TỐI ƯU)
+  ========================================================= -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       NHẠC NỀN & CÁC NÚT ĐIỀU KHIỂN CỐ ĐỊNH
+       [HƯỚNG DẪN]: Đặt file nhạc nền vào thư mục assets/music/wedding-music.mp3
+  ========================================================= -->
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/music/wedding-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="floating-controls" id="floating-controls">
+    <button type="button" id="music-toggle" class="float-btn" aria-label="Bật hoặc tắt nhạc nền" title="Nhạc nền">
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <svg class="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <button type="button" id="back-to-top" class="float-btn hidden" aria-label="Quay lại đầu trang" title="Lên đầu trang">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       A. MÀN HÌNH MỞ THIỆP (ENVELOPE OPENING OVERLAY)
+       Tái hiện phong bì đỏ rượu vang, họa tiết song hỷ, con dấu sáp vàng đồng
+  ========================================================= -->
+  <section id="envelope-screen" class="envelope-overlay" aria-label="Màn hình mở thiệp mời cưới">
+    <div class="envelope-bg-pattern"></div>
+
+    <div class="envelope-stage">
+      <!-- Tiêu đề phía trên phong bì -->
+      <div class="envelope-top-header">
+        <p class="env-subtitle">TRÂN TRỌNG KÍNH MỜI</p>
+        <h1 class="env-main-title">THIỆP MỜI CƯỚI</h1>
+        <div class="env-double-happiness" aria-hidden="true">囍</div>
+      </div>
+
+      <!-- Khối phong bì tương tác 3D -->
+      <div class="envelope-wrapper" id="envelope-trigger" role="button" tabindex="0" aria-label="Chạm vào phong bì để mở thiệp">
+        <div class="envelope-shadow"></div>
+
+        <div class="envelope-body">
+          <!-- Mặt sau bên trong phong bì -->
+          <div class="envelope-back"></div>
+
+          <!-- Tấm thiệp bên trong trồi lên khi mở -->
+          <div class="invitation-card-inner">
+            <div class="card-inner-border">
+              <span class="card-inner-hy">囍</span>
+              <p class="card-inner-label">SAVE THE DATE</p>
+
+              <!-- [THAY ẢNH]: Ảnh đôi bên trong phong bì (tỷ lệ 4:5) -->
+              <div class="card-inner-photo">
+                <img src="assets/images/envelope-couple.jpg" alt="Ảnh đôi Hoàng Nghiêm Tuấn và Cẩm Ngọc Ánh" />
+              </div>
+
+              <h2 class="card-inner-names">
+                <span>Hoàng Nghiêm Tuấn</span>
+                <em>&amp;</em>
+                <span>Cẩm Ngọc Ánh</span>
+              </h2>
+              <p class="card-inner-date">01 . 01 . 2027</p>
+            </div>
+          </div>
+
+          <!-- Các nếp gấp trái, phải, đáy của phong bì đỏ rượu vang -->
+          <div class="envelope-pocket-left"></div>
+          <div class="envelope-pocket-right"></div>
+          <div class="envelope-pocket-bottom">
+            <div class="pocket-gold-trim"></div>
+            <div class="pocket-couple-info">
+              <span class="pocket-names">Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh</span>
+              <span class="pocket-date">01 • 01 • 2027</span>
+            </div>
+          </div>
+
+          <!-- Nắp phong bì gập mở 3D -->
+          <div class="envelope-flap">
+            <div class="flap-gold-border"></div>
+          </div>
+
+          <!-- Con dấu sáp tròn màu vàng đồng ở trung tâm -->
+          <div class="wax-seal" aria-hidden="true">
+            <div class="wax-seal-outer">
+              <div class="wax-seal-inner">
+                <span class="wax-hy">囍</span>
+                <span class="wax-initials">T &amp; A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hướng dẫn chạm mở thiệp -->
+      <div class="envelope-cta">
+        <button type="button" id="open-envelope-btn" class="btn-open-invite">
+          <span>Chạm vào con dấu để mở thiệp</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       NỘI DUNG CHÍNH CỦA THIỆP CƯỚI
+  ========================================================= -->
+  <main id="main-invitation" class="main-content" aria-hidden="true">
+
+    <!-- Thanh điều hướng tinh tế cố định khi cuộn -->
+    <header class="luxury-navbar" id="luxury-navbar">
+      <div class="nav-container">
+        <a href="#hero" class="nav-brand">
+          <span class="nav-hy">囍</span>
+          <span>T &amp; A</span>
+        </a>
+        <nav class="nav-links" aria-label="Điều hướng thiệp cưới">
+          <a href="#invitation-letter">Thư Mời</a>
+          <a href="#wedding-events">Lễ Cưới</a>
+          <a href="#wedding-album">Album Ảnh</a>
+          <a href="#rsvp-section">Xác Nhận</a>
+          <a href="#gift-section">Mừng Cưới</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         B. PHẦN GIỚI THIỆU CÔ DÂU CHÚ RỂ (HERO SECTION)
+    ======================================================= -->
+    <section id="hero" class="section-hero">
+      <div class="ornament-corner top-left" aria-hidden="true"></div>
+      <div class="ornament-corner top-right" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-header reveal-up">
+          <div class="hy-emblem">囍</div>
+          <p class="hero-kicker">TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN CỦA</p>
+        </div>
+
+        <div class="hero-names-block reveal-up">
+          <h1 class="groom-hero-name">Hoàng Nghiêm Tuấn</h1>
+          <div class="hero-ampersand">
+            <span class="line"></span>
+            <span class="amp">&amp;</span>
+            <span class="line"></span>
+          </div>
+          <h1 class="bride-hero-name">Cẩm Ngọc Ánh</h1>
+        </div>
+
+        <div class="hero-date-ribbon reveal-up">
+          <span class="ribbon-side">THỨ SÁU</span>
+          <span class="ribbon-center">01 . 01 . 2027</span>
+          <span class="ribbon-side">TỨC 24/11 BÍNH NGỌ</span>
+        </div>
+
+        <!-- Khung ảnh cưới lớn trung tâm -->
+        <div class="hero-frame-wrapper reveal-scale">
+          <div class="luxury-arch-frame">
+            <div class="arch-inner">
+              <!-- [THAY ẢNH]: Ảnh cưới chính cỡ lớn (tỷ lệ 3:4) -->
+              <img src="assets/images/hero-couple.jpg" alt="Ảnh cưới Hoàng Nghiêm Tuấn và Cẩm Ngọc Ánh" class="hero-main-photo" />
+            </div>
+            <div class="arch-badge">
+              <span>囍</span>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="hero-quote reveal-up">
+          <p>“Trăm năm tình viên mãn, bạc đầu nghĩa phu thê — Giữa thế gian rộng lớn, điều hạnh phúc nhất là tìm thấy một người để cùng nắm tay đi trọn quãng đời còn lại.”</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"><span>❖ 囍 ❖</span></div>
+
+    <!-- =======================================================
+         C. THÔNG TIN GIA ĐÌNH (NHÀ TRAI & NHÀ GÁI)
+         [CHỈNH SỬA]: Điền tên phụ huynh và địa chỉ hai bên gia đình
+    ======================================================= -->
+    <section id="family-info" class="section-family">
+      <div class="container">
+        <div class="section-heading reveal-up">
+          <span class="heading-sub">GIA ĐÌNH HAI HỌ</span>
+          <h2 class="heading-title">Thông Tin Gia Đình</h2>
+          <div class="heading-ornament"></div>
+        </div>
+
+        <div class="family-grid">
+          <!-- Cột Nhà Trai -->
+          <div class="family-column reveal-up">
+            <div class="family-card">
+              <div class="card-corner-tl"></div>
+              <div class="card-corner-br"></div>
+              <span class="family-tag">NHÀ TRAI</span>
+              <h3 class="family-role-title">Song Thân Chú Rể</h3>
+
+              <div class="family-parents">
+                <!-- [CHỈNH SỬA TÊN BỐ MẸ CHÚ RỂ] -->
+                <p class="parent-line">Ông: <span class="placeholder-field">[Họ và tên Bố Chú Rể]</span></p>
+                <p class="parent-line">Bà: <span class="placeholder-field">[Họ và tên Mẹ Chú Rể]</span></p>
+              </div>
+
+              <div class="family-divider-mini"></div>
+
+              <div class="family-address">
+                <p class="address-label">Địa chỉ tư gia:</p>
+                <!-- [CHỈNH SỬA ĐỊA CHỈ NHÀ TRAI] -->
+                <p class="address-value placeholder-field">[Nhập địa chỉ gia đình Nhà Trai tại đây]</p>
+              </div>
+
+              <div class="family-child">
+                <span>Trưởng Nam / Thứ Nam:</span>
+                <strong>Hoàng Nghiêm Tuấn</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột Nhà Gái -->
+          <div class="family-column reveal-up" data-delay="150">
+            <div class="family-card">
+              <div class="card-corner-tl"></div>
+              <div class="card-corner-br"></div>
+              <span class="family-tag">NHÀ GÁI</span>
+              <h3 class="family-role-title">Song Thân Cô Dâu</h3>
+
+              <div class="family-parents">
+                <!-- [CHỈNH SỬA TÊN BỐ MẸ CÔ DÂU] -->
+                <p class="parent-line">Ông: <span class="placeholder-field">[Họ và tên Bố Cô Dâu]</span></p>
+                <p class="parent-line">Bà: <span class="placeholder-field">[Họ và tên Mẹ Cô Dâu]</span></p>
+              </div>
+
+              <div class="family-divider-mini"></div>
+
+              <div class="family-address">
+                <p class="address-label">Địa chỉ tư gia:</p>
+                <!-- [CHỈNH SỬA ĐỊA CHỈ NHÀ GÁI] -->
+                <p class="address-value placeholder-field">[Nhập địa chỉ gia đình Nhà Gái tại đây]</p>
+              </div>
+
+              <div class="family-child">
+                <span>Trưởng Nữ / Thứ Nữ:</span>
+                <strong>Cẩm Ngọc Ánh</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         D. THƯ MỜI CƯỚI TRUYỀN THỐNG
+    ======================================================= -->
+    <section id="invitation-letter" class="section-letter">
+      <div class="container">
+        <div class="royal-letter-frame reveal-up">
+          <div class="letter-inner-border">
+            <div class="letter-top-emblem">
+              <span class="hy-circle">囍</span>
+            </div>
+
+            <h2 class="letter-title">TRÂN TRỌNG KÍNH MỜI</h2>
+
+            <!-- Vị trí tên khách mời (hỗ trợ tự động nhận tham số ?guest=Ten_Khach trên URL hoặc để trống) -->
+            <div class="guest-salutation">
+              <p class="salutation-label">Kính mời:</p>
+              <div class="guest-name-line" id="guest-display-name">
+                Quý Khách &amp; Gia Đình
+              </div>
+            </div>
+
+            <div class="letter-body-text">
+              <p>
+                Tới dự buổi tiệc chung vui cùng gia đình chúng tôi nhân dịp Lễ Thành Hôn của hai con chúng tôi:
+              </p>
+
+              <div class="letter-couple-names">
+                <div class="letter-person">
+                  <span class="role-small">Chú rể</span>
+                  <h3>Hoàng Nghiêm Tuấn</h3>
+                </div>
+                <div class="letter-heart">&amp;</div>
+                <div class="letter-person">
+                  <span class="role-small">Cô dâu</span>
+                  <h3>Cẩm Ngọc Ánh</h3>
+                </div>
+              </div>
+
+              <p class="letter-time-box">
+                Hôn lễ được cử hành vào ngày <strong>01 tháng 01 năm 2027</strong><br />
+                <span>(Tức ngày 24 tháng 11 năm Bính Ngọ)</span>
+              </p>
+
+              <p class="letter-closing-note">
+                Sự hiện diện của Quý vị là niềm vinh hạnh lớn lao và là lời chúc phúc ý nghĩa nhất dành cho hạnh phúc trăm năm của hai gia đình chúng tôi.
+              </p>
+            </div>
+
+            <div class="letter-footer-seal">
+              <span>Rất hân hạnh được đón tiếp!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         H. PHẦN SWEET WEDDING (PHONG CÁCH TẠP CHÍ EDITORIAL)
+    ======================================================= -->
+    <section id="sweet-wedding" class="section-editorial">
+      <div class="container">
+        <div class="editorial-layout">
+          <div class="editorial-text-col reveal-up">
+            <span class="editorial-issue">EDITION 01 • 01 • 2027</span>
+            <h2 class="editorial-display-title">
+              SWEET<br />
+              <span>WEDDING</span>
+            </h2>
+            <p class="editorial-script">Marry Me</p>
+            <div class="editorial-line"></div>
+            <p class="editorial-desc">
+              Mỗi khoảnh khắc bên nhau đều là một trang nhật ký dịu dàng. Từ những ngày đầu gặp gỡ cho đến khoảnh khắc thiêng liêng trao nhẫn cưới, tình yêu của chúng mình lớn lên bằng sự thấu hiểu, trân trọng và bình yên.
+            </p>
+          </div>
+
+          <div class="editorial-visual-col reveal-scale">
+            <div class="editorial-photo-main">
+              <!-- [THAY ẢNH]: Ảnh tạp chí Sweet Wedding chính (tỷ lệ 4:5) -->
+              <img src="assets/images/sweet-wedding-1.jpg" alt="Sweet Wedding - Hoàng Nghiêm Tuấn và Cẩm Ngọc Ánh" />
+            </div>
+            <div class="editorial-photo-accent">
+              <!-- [THAY ẢNH]: Ảnh phụ chồng lớp phong cách tạp chí (tỷ lệ 4:5) -->
+              <img src="assets/images/sweet-wedding-2.jpg" alt="Marry Me - Khoảnh khắc ngọt ngào" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         I. GIỚI THIỆU CHÂN DUNG CHÚ RỂ & CÔ DÂU
+    ======================================================= -->
+    <section id="couple-profiles" class="section-profiles">
+      <div class="container">
+        <div class="section-heading reveal-up">
+          <span class="heading-sub">NHÂN VẬT CHÍNH</span>
+          <h2 class="heading-title">Chú Rể &amp; Cô Dâu</h2>
+          <div class="heading-ornament"></div>
+        </div>
+
+        <!-- Khu vực Chú rể -->
+        <div class="profile-row reveal-up">
+          <div class="profile-image-box">
+            <div class="profile-frame">
+              <!-- [THAY ẢNH]: Ảnh chân dung chú rể Hoàng Nghiêm Tuấn -->
+              <img src="assets/images/groom.jpg" alt="Chú rể Hoàng Nghiêm Tuấn" />
+            </div>
+          </div>
+          <div class="profile-info-box">
+            <span class="profile-role">THE GROOM • CHÚ RỂ</span>
+            <h3 class="profile-name">Hoàng Nghiêm Tuấn</h3>
+            <div class="profile-divider"></div>
+            <p class="profile-bio">
+              Một chàng trai điềm đạm, chân thành và luôn trân trọng những giá trị gia đình. Với anh, hạnh phúc không nằm ở những điều xa hoa mà chính là được cùng người mình thương xây dựng một mái ấm bình yên mỗi ngày.
+            </p>
+          </div>
+        </div>
+
+        <!-- Khu vực Cô dâu -->
+        <div class="profile-row reverse reveal-up">
+          <div class="profile-image-box">
+            <div class="profile-frame">
+              <!-- [THAY ẢNH]: Ảnh chân dung cô dâu Cẩm Ngọc Ánh -->
+              <img src="assets/images/bride.jpg" alt="Cô dâu Cẩm Ngọc Ánh" />
+            </div>
+          </div>
+          <div class="profile-info-box">
+            <span class="profile-role">THE BRIDE • CÔ DÂU</span>
+            <h3 class="profile-name">Cẩm Ngọc Ánh</h3>
+            <div class="profile-divider"></div>
+            <p class="profile-bio">
+              Cô gái dịu dàng, tinh tế với nụ cười ấm áp tựa nắng mai. Gặp anh và bước vào hành trình hôn nhân, cô tin rằng mọi chặng đường phía trước đều sẽ rực rỡ khi có hai trái tim cùng chung nhịp đập.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         F. THÔNG TIN LỄ CƯỚI (3 SỰ KIỆN RIÊNG BIỆT)
+         [CHỈNH SỬA]: Điền giờ, địa chỉ và link Google Maps thực tế
+    ======================================================= -->
+    <section id="wedding-events" class="section-events">
+      <div class="container">
+        <div class="section-heading reveal-up">
+          <span class="heading-sub">THỜI GIAN &amp; ĐỊA ĐIỂM</span>
+          <h2 class="heading-title">Chương Trình Hôn Lễ</h2>
+          <div class="heading-ornament"></div>
+        </div>
+
+        <div class="events-grid">
+          <!-- Sự kiện 1: Lễ Thành Hôn -->
+          <article class="event-box reveal-up">
+            <div class="event-icon">囍</div>
+            <h3 class="event-title">Lễ Thành Hôn</h3>
+            <div class="event-meta">
+              <p class="event-date"><strong>Ngày:</strong> 01 / 01 / 2027</p>
+              <!-- [CHỈNH SỬA GIỜ LỄ THÀNH HÔN] -->
+              <p class="event-time"><strong>Giờ:</strong> <span class="placeholder-field">[--:-- Giờ]</span></p>
+              <!-- [CHỈNH SỬA ĐỊA ĐIỂM LỄ THÀNH HÔN] -->
+              <p class="event-location">
+                <strong>Địa điểm:</strong>
+                <span class="placeholder-field">[Nhập địa điểm tổ chức Lễ Thành Hôn]</span>
+              </p>
+            </div>
+            <!-- [CHỈNH SỬA LINK GOOGLE MAPS TẠI THUỘC TÍNH href] -->
+            <a href="#map-placeholder-1" class="btn-map" data-map-title="Lễ Thành Hôn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Xem Bản Đồ</span>
+            </a>
+          </article>
+
+          <!-- Sự kiện 2: Tiệc Cưới Nhà Trai -->
+          <article class="event-box featured reveal-up" data-delay="120">
+            <div class="event-icon">囍</div>
+            <h3 class="event-title">Tiệc Cưới Nhà Trai</h3>
+            <div class="event-meta">
+              <p class="event-date"><strong>Ngày:</strong> 01 / 01 / 2027</p>
+              <!-- [CHỈNH SỬA GIỜ TIỆC CƯỚI NHÀ TRAI] -->
+              <p class="event-time"><strong>Giờ:</strong> <span class="placeholder-field">[--:-- Giờ]</span></p>
+              <!-- [CHỈNH SỬA ĐỊA ĐIỂM TIỆC CƯỚI NHÀ TRAI] -->
+              <p class="event-location">
+                <strong>Địa điểm:</strong>
+                <span class="placeholder-field">[Nhập địa điểm Tiệc Cưới Nhà Trai]</span>
+              </p>
+            </div>
+            <!-- [CHỈNH SỬA LINK GOOGLE MAPS TẠI THUỘC TÍNH href] -->
+            <a href="#map-placeholder-2" class="btn-map" data-map-title="Tiệc Cưới Nhà Trai">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Xem Bản Đồ</span>
+            </a>
+          </article>
+
+          <!-- Sự kiện 3: Tiệc Cưới Nhà Gái -->
+          <article class="event-box reveal-up" data-delay="240">
+            <div class="event-icon">囍</div>
+            <h3 class="event-title">Tiệc Cưới Nhà Gái</h3>
+            <div class="event-meta">
+              <p class="event-date"><strong>Ngày:</strong> 01 / 01 / 2027</p>
+              <!-- [CHỈNH SỬA GIỜ TIỆC CƯỚI NHÀ GÁI] -->
+              <p class="event-time"><strong>Giờ:</strong> <span class="placeholder-field">[--:-- Giờ]</span></p>
+              <!-- [CHỈNH SỬA ĐỊA ĐIỂM TIỆC CƯỚI NHÀ GÁI] -->
+              <p class="event-location">
+                <strong>Địa điểm:</strong>
+                <span class="placeholder-field">[Nhập địa điểm Tiệc Cưới Nhà Gái]</span>
+              </p>
+            </div>
+            <!-- [CHỈNH SỬA LINK GOOGLE MAPS TẠI THUỘC TÍNH href] -->
+            <a href="#map-placeholder-3" class="btn-map" data-map-title="Tiệc Cưới Nhà Gái">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Xem Bản Đồ</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         G. LỊCH CƯỚI THÁNG 01/2027 & COUNTDOWN THỜI GIAN THỰC
+    ======================================================= -->
+    <section id="calendar-countdown" class="section-calendar">
+      <div class="container">
+        <div class="section-heading reveal-up">
+          <span class="heading-sub">SAVE THE DATE</span>
+          <h2 class="heading-title">Tháng 01 • Năm 2027</h2>
+          <div class="heading-ornament"></div>
+        </div>
+
+        <div class="calendar-countdown-wrapper">
+          <!-- Bảng lịch tháng 01/2027 (Ngày 01/01/2027 là Thứ Sáu) -->
+          <div class="luxury-calendar-box reveal-up">
+            <div class="cal-header">
+              <span>THÁNG 01 / 2027</span>
+              <span class="cal-hy">囍</span>
+            </div>
+            <div class="cal-weekdays">
+              <span>T2</span>
+              <span>T3</span>
+              <span>T4</span>
+              <span>T5</span>
+              <span>T6</span>
+              <span>T7</span>
+              <span>CN</span>
+            </div>
+            <div class="cal-days-grid">
+              <!-- Tháng 1/2027 bắt đầu vào Thứ Sáu (4 ô trống T2-T5) -->
+              <span class="empty"></span>
+              <span class="empty"></span>
+              <span class="empty"></span>
+              <span class="empty"></span>
+              <span class="wedding-day" title="Ngày Cưới 01/01/2027">
+                <strong>1</strong>
+                <svg class="heart-marker" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </span>
+              <span>2</span>
+              <span>3</span>
+              <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+              <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+              <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+              <span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+            </div>
+            <p class="cal-caption">Ngày 01 tháng 01 năm 2027 — Ngày Chung Đôi</p>
+          </div>
+
+          <!-- Đồng hồ đếm ngược thời gian thực -->
+          <div class="countdown-panel reveal-up" data-delay="150">
+            <h3 class="countdown-title">Đếm Ngược Tới Giờ Phút Thiêng Liêng</h3>
+            <p class="countdown-sub">Cùng đếm ngược từng khoảnh khắc chờ đón ngày vui của Tuấn &amp; Ánh</p>
+
+            <div class="countdown-boxes" id="countdown-boxes">
+              <div class="cd-unit">
+                <span class="cd-number" id="cd-days">00</span>
+                <span class="cd-label">Ngày</span>
+              </div>
+              <div class="cd-unit">
+                <span class="cd-number" id="cd-hours">00</span>
+                <span class="cd-label">Giờ</span>
+              </div>
+              <div class="cd-unit">
+                <span class="cd-number" id="cd-minutes">00</span>
+                <span class="cd-label">Phút</span>
+              </div>
+              <div class="cd-unit">
+                <span class="cd-number" id="cd-seconds">00</span>
+                <span class="cd-label">Giây</span>
+              </div>
+            </div>
+
+            <!-- Thông báo hiển thị tự động sau ngày 01/01/2027 -->
+            <div class="countdown-finished hidden" id="countdown-finished">
+              <span class="finished-hy">囍</span>
+              <h4>Hôn Lễ Đã Được Cử Hành Trọn Vẹn!</h4>
+              <p>Chân thành cảm ơn Quý khách đã gửi lời chúc phúc và chung vui cùng Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         E. ALBUM ẢNH CƯỚI (EDITORIAL BẤT ĐỐI XỨNG + LIGHTBOX)
+         [THAY ẢNH]: Thay các file ảnh trong assets/images/album-1..6
+    ======================================================= -->
+    <section id="wedding-album" class="section-album">
+      <div class="container">
+        <div class="section-heading reveal-up">
+          <span class="heading-sub">KHOẢNH KHẮC HẠNH PHÚC</span>
+          <h2 class="heading-title">Album Ảnh Cưới</h2>
+          <div class="heading-ornament"></div>
+        </div>
+
+        <div class="editorial-gallery">
+          <figure class="gallery-item item-tall reveal-up" data-index="0">
+            <img src="assets/images/album-1.jpg" alt="Ảnh cưới 1 - Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh" loading="lazy" />
+            <figcaption class="gallery-overlay"><span>Xem ảnh lớn</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item item-wide reveal-up" data-index="1">
+            <img src="assets/images/album-2.jpg" alt="Ảnh cưới 2 - Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh" loading="lazy" />
+            <figcaption class="gallery-overlay"><span>Xem ảnh lớn</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item item-square reveal-up" data-index="2">
+            <img src="assets/images/album-3.jpg" alt="Ảnh cưới 3 - Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh" loading="lazy" />
+            <figcaption class="gallery-overlay"><span>Xem ảnh lớn</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item item-tall reveal-up" data-index="3">
+            <img src="assets/images/album-4.jpg" alt="Ảnh cưới 4 - Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh" loading="lazy" />
+            <figcaption class="gallery-overlay"><span>Xem ảnh lớn</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item item-square reveal-up" data-index="4">
+            <img src="assets/images/album-6.jpg" alt="Ảnh cưới 5 - Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh" loading="lazy" />
+            <figcaption class="gallery-overlay"><span>Xem ảnh lớn</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item item-wide reveal-up" data-index="5">
+            <img src="assets/images/album-5.jpg" alt="Ảnh cưới 6 - Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh" loading="lazy" />
+            <figcaption class="gallery-overlay"><span>Xem ảnh lớn</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         J. RSVP – XÁC NHẬN THAM DỰ
+         Kiến trúc sẵn sàng kết nối Google Sheets / Firebase
+    ======================================================= -->
+    <section id="rsvp-section" class="section-rsvp">
+      <div class="container">
+        <div class="rsvp-wrapper reveal-up">
+          <div class="rsvp-inner-border">
+            <div class="section-heading">
+              <span class="heading-sub">PHÚC ĐÁP THIỆP MỜI</span>
+              <h2 class="heading-title">Xác Nhận Tham Dự</h2>
+              <div class="heading-ornament"></div>
+              <p class="rsvp-intro">
+                Để gia đình thuận tiện đón tiếp chu đáo nhất, Quý khách vui lòng xác nhận sự hiện diện trước ngày cưới.
+              </p>
+            </div>
+
+            <form id="rsvp-form" class="luxury-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="rsvp-name">Họ và tên khách mời *</label>
+                  <input type="text" id="rsvp-name" name="fullName" placeholder="Nhập họ và tên của Quý khách" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="rsvp-phone">Số điện thoại *</label>
+                  <input type="tel" id="rsvp-phone" name="phone" placeholder="Nhập số điện thoại liên hệ" required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="rsvp-attendance">Quý khách sẽ tham dự chứ? *</label>
+                  <select id="rsvp-attendance" name="attendance" required>
+                    <option value="">-- Chọn trạng thái tham dự --</option>
+                    <option value="attending">Chắc chắn sẽ tham dự</option>
+                    <option value="not-attending">Rất tiếc không thể tham dự</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="rsvp-party">Buổi tiệc tham dự *</label>
+                  <select id="rsvp-party" name="party" required>
+                    <option value="">-- Chọn buổi tiệc --</option>
+                    <option value="le-thanh-hon">Lễ Thành Hôn</option>
+                    <option value="nha-trai">Tiệc Cưới Nhà Trai</option>
+                    <option value="nha-gai">Tiệc Cưới Nhà Gái</option>
+                    <option value="ca-hai">Cả hai buổi tiệc</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="rsvp-message">Lời nhắn gửi cô dâu chú rể</label>
+                <textarea id="rsvp-message" name="message" rows="3" placeholder="Gửi lời nhắn hoặc yêu cầu đặc biệt tới Tuấn &amp; Ánh..."></textarea>
+              </div>
+
+              <div class="form-submit-wrap">
+                <button type="submit" class="btn-luxury-submit">
+                  <span>Gửi Xác Nhận Tham Dự</span>
+                </button>
+              </div>
+
+              <!-- Khu vực thông báo trạng thái rõ ràng, trung thực khi chưa gắn backend -->
+              <div id="rsvp-feedback" class="form-feedback hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         K. LỜI CHÚC VÀ SỔ LƯU BÚT
+    ======================================================= -->
+    <section id="guestbook-section" class="section-guestbook">
+      <div class="container">
+        <div class="section-heading reveal-up">
+          <span class="heading-sub">LỜI CHÚC PHÚC</span>
+          <h2 class="heading-title">Sổ Lưu Bút Hạnh Phúc</h2>
+          <div class="heading-ornament"></div>
+        </div>
+
+        <div class="guestbook-grid">
+          <!-- Form viết lời chúc -->
+          <div class="guestbook-form-box reveal-up">
+            <h3 class="gb-box-title">Gửi Lời Chúc Tới Đôi Uyên Ương</h3>
+            <form id="guestbook-form" class="luxury-form" novalidate>
+              <div class="form-group">
+                <label for="gb-name">Tên của bạn *</label>
+                <input type="text" id="gb-name" placeholder="Nhập tên của bạn" required />
+              </div>
+
+              <div class="form-group">
+                <label for="gb-wish">Lời chúc mừng *</label>
+                <textarea id="gb-wish" rows="4" placeholder="Viết lời chúc tốt đẹp gửi tới Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-luxury-submit full-width">
+                <span>Gửi Lời Chúc</span>
+              </button>
+              <div id="gb-feedback" class="form-feedback hidden" role="status"></div>
+            </form>
+          </div>
+
+          <!-- Danh sách lời chúc -->
+          <div class="guestbook-list-box reveal-up" data-delay="150">
+            <div class="gb-list-header">
+              <span>Những Lời Chúc Thân Thương</span>
+              <span class="gb-hy">囍</span>
+            </div>
+            <div class="guestbook-messages" id="guestbook-messages">
+              <article class="wish-item">
+                <div class="wish-header">
+                  <strong>Gia Đình &amp; Bạn Bè Thân Thiết</strong>
+                  <span>Lời chúc mẫu</span>
+                </div>
+                <p>Chúc mừng hạnh phúc trăm năm Hoàng Nghiêm Tuấn và Cẩm Ngọc Ánh! Chúc hai bạn mãi bên nhau trọn vẹn, bình an và viên mãn.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         L. MỪNG CƯỚI (GỬI QUÀ MỪNG - QR NHÀ TRAI & NHÀ GÁI)
+         [THAY ẢNH & THÔNG TIN]: Thay ảnh QR trong assets/qr/ và điền STK
+    ======================================================= -->
+    <section id="gift-section" class="section-gift">
+      <div class="container">
+        <div class="section-heading reveal-up">
+          <span class="heading-sub">HỘP MỪNG CƯỚI</span>
+          <h2 class="heading-title">Gửi Quà Mừng</h2>
+          <div class="heading-ornament"></div>
+          <p class="gift-subtitle">
+            Tình cảm và sự hiện diện của Quý khách là món quà quý giá nhất đối với chúng tôi. Nếu ở xa không thể trực tiếp tham dự, Quý khách có thể gửi lời chúc và quà mừng qua thông tin bên dưới.
+          </p>
+        </div>
+
+        <div class="gift-grid">
+          <!-- QR Nhà Trai -->
+          <div class="gift-card reveal-up">
+            <span class="gift-side-badge">MỪNG CƯỚI NHÀ TRAI</span>
+            <h3 class="gift-person-name">Chú Rể Hoàng Nghiêm Tuấn</h3>
+            <div class="qr-frame">
+              <!-- [THAY ẢNH]: Thay bằng mã QR ngân hàng của Nhà Trai -->
+              <img src="assets/qr/qr-groom.svg" alt="Mã QR mừng cưới Nhà Trai" />
+            </div>
+            <div class="bank-details">
+              <!-- [CHỈNH SỬA THÔNG TIN NGÂN HÀNG NHÀ TRAI] -->
+              <p><span>Ngân hàng:</span> <strong class="placeholder-field">[Tên Ngân Hàng]</strong></p>
+              <p><span>Số tài khoản:</span> <strong class="placeholder-field">[Số Tài Khoản]</strong></p>
+              <p><span>Chủ tài khoản:</span> <strong>HOANG NGHIEM TUAN</strong></p>
+            </div>
+          </div>
+
+          <!-- QR Nhà Gái -->
+          <div class="gift-card reveal-up" data-delay="150">
+            <span class="gift-side-badge">MỪNG CƯỚI NHÀ GÁI</span>
+            <h3 class="gift-person-name">Cô Dâu Cẩm Ngọc Ánh</h3>
+            <div class="qr-frame">
+              <!-- [THAY ẢNH]: Thay bằng mã QR ngân hàng của Nhà Gái -->
+              <img src="assets/qr/qr-bride.svg" alt="Mã QR mừng cưới Nhà Gái" />
+            </div>
+            <div class="bank-details">
+              <!-- [CHỈNH SỬA THÔNG TIN NGÂN HÀNG NHÀ GÁI] -->
+              <p><span>Ngân hàng:</span> <strong class="placeholder-field">[Tên Ngân Hàng]</strong></p>
+              <p><span>Số tài khoản:</span> <strong class="placeholder-field">[Số Tài Khoản]</strong></p>
+              <p><span>Chủ tài khoản:</span> <strong>CAM NGOC ANH</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FOOTER CHÂN TRANG
+    ======================================================= -->
+    <footer class="luxury-footer">
+      <div class="container">
+        <div class="footer-hy">囍</div>
+        <h2 class="footer-names">Hoàng Nghiêm Tuấn &amp; Cẩm Ngọc Ánh</h2>
+        <p class="footer-date">01 • 01 • 2027</p>
+        <p class="footer-thanks">Trân trọng cảm ơn sự hiện diện và lời chúc phúc của Quý khách!</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       LIGHTBOX XEM ẢNH ALBUM CỠ LỚN
+  ========================================================= -->
+  <div id="lightbox-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh cưới kích thước lớn">
+    <button type="button" id="lb-close" class="lb-btn lb-close" aria-label="Đóng ảnh">&times;</button>
+    <button type="button" id="lb-prev" class="lb-btn lb-prev" aria-label="Ảnh trước">&#10094;</button>
+    <div class="lb-content">
+      <img id="lb-image" src="" alt="Ảnh cưới phóng to" />
+      <p id="lb-caption"></p>
+    </div>
+    <button type="button" id="lb-next" class="lb-btn lb-next" aria-label="Ảnh tiếp theo">&#10095;</button>
+  </div>
+
+  <!-- =========================================================
+       MODAL THÔNG BÁO BẢN ĐỒ KHI CHƯA GẮN LINK GOOGLE MAPS
+  ========================================================= -->
+  <div id="map-notice-modal" class="custom-modal hidden" role="dialog" aria-modal="true">
+    <div class="custom-modal-box">
+      <span class="modal-hy">囍</span>
+      <h3 id="map-modal-title">Địa Điểm Tổ Chức</h3>
+      <p>Địa chỉ và liên kết Google Maps đang được gia đình cập nhật. Quý khách vui lòng chỉnh sửa thuộc tính <code>href</code> của nút "Xem Bản Đồ" trong file <code>index.html</code>.</p>
+      <button type="button" id="close-map-modal" class="btn-luxury-submit">Đóng</button>
+    </div>
+  </div>
+
+  <!-- JavaScript chính -->
+  <script src="js/main.js"></script>
+</body>
+</html>
